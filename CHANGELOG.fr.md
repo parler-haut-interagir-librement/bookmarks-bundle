@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=e1c13c47c45c3dfaf7959cc0f2b93ddcc05344be7ca7e48ee5b45dbdd8261c93 -->
+<!-- phil-dev source-sha256=645d2d106715bf03944318152db7cfb24727b3140f091b52f58e432af3cc41a2 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,14 @@
 Tous les changements notables de `phil/bookmarks-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.1-alpha - 2026-12-22
+
+### Sécurité
+
+- Refuse `twig/twig` avant la 3.32.1 quand il est installé : la version de sécurité de Twig du 2026-12-21 corrige les
+  avis sur les versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé),
+  `CVE-2026-156288`, `CVE-2026-156285` et `CVE-2026-156286`.
 
 ## 0.2.0-alpha - 2026-12-11
 

@@ -1,8 +1,10 @@
-<!-- phil-dev source-sha256=0424eda2550ee594a8d82f8f345825f4439e4fb5d66441a5e3b649dbb825a883 -->
+<!-- phil-dev source-sha256=8024102282cc372bf5d57b3a7acb510af15f45e2938daf800f6185f844bc358f -->
 # phil/bookmarks-bundle
 
-**Laissez vos membres garder ce à quoi ils veulent revenir, dans Symfony : signets privés sur tout contenu, listes
-partagées par lien secret, notes, rappels datés.**
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/bookmarks-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/bookmarks-bundle)
+
+**Laissez vos membres garder ce à quoi ils veulent revenir, dans Symfony : signets privés, listes partagées par lien
+secret, notes, rappels, fichiers de signets du navigateur.**
 
 phil/bookmarks-bundle donne à une application Symfony le « garder pour plus tard » d'une plateforme d'apprentissage ou
 d'une communauté : un membre met en signet une leçon, un fil de forum, une page de wiki, une question — toute cible que
