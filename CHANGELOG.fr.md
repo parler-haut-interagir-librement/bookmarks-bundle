@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=645d2d106715bf03944318152db7cfb24727b3140f091b52f58e432af3cc41a2 -->
+<!-- phil-dev source-sha256=4d3bcdc47731c7402e46ce276c0ad9f26939fe8fb07055884dd2a2b9d967566e -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,31 @@
 Tous les changements notables de `phil/bookmarks-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2026-12-26
+
+### Ajouté
+
+- `BookmarksPrivacy` : avec `phil/privacy-bundle` 0.6.4 ou plus récent, les signets et les listes d'un membre font partie
+  de ses demandes d'accès et d'effacement, qui les laissaient de côté tant que l'application n'écrivait pas les siens.
+- `BookmarkMaintenance::export()` donne la date de partage d'une liste (`shared_at`) et celle de l'envoi d'un rappel
+  (`reminded_at`).
+- `BookmarkFiles::omissions()` dit quels signets le fichier exporté laisse de côté faute d'adresse, et lesquels il
+  contient sans leur rappel ; `@PhilBookmarks/export.html.twig` les montre avant le téléchargement. L'export les
+  laissait de côté sans le dire. Voir [Fichiers de signets](doc/fr/bookmark-files.md#lexport).
+- `Bookmarks::add()` prend `note` et `listId`, écrits avec le signet.
+
+### Modifié
+
+- Les dépendances de développement acceptent `phil/privacy-bundle` 0.7, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.6.4.
+- Les dépendances de développement nomment `phil/bench`, qui exécute les bancs d'essai.
+
+### Corrigé
+
+- Un import qu'arrête un abonné de `BookmarkAdded` ne perd plus la note et la liste du signet où il s'est arrêté :
+  l'import relancé le laissait sans elles, comme déjà gardé. Voir
+  [Fichiers de signets](doc/fr/bookmark-files.md#limport).
 
 ## 0.2.1-alpha - 2026-12-22
 

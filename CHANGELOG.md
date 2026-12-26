@@ -6,6 +6,30 @@ All notable changes to `phil/bookmarks-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.0-alpha - 2026-12-26
+
+### Added
+
+- `BookmarksPrivacy`: with `phil/privacy-bundle` 0.6.4 or later, a member's bookmarks and lists are part of their access
+  and erasure requests, which left them out until the application wrote its own exporter and eraser.
+- `BookmarkMaintenance::export()` gives when a list was shared (`shared_at`) and when a reminder was sent
+  (`reminded_at`).
+- `BookmarkFiles::omissions()` says which bookmarks the exported file leaves out for want of an address, and which it
+  holds without their reminder; `@PhilBookmarks/export.html.twig` shows them before the download. The export left them
+  out without a word. See [Bookmark files](doc/bookmark-files.md#exporting).
+- `Bookmarks::add()` takes `note` and `listId`, written with the bookmark.
+
+### Changed
+
+- The development requirements accept `phil/privacy-bundle` 0.7, the minor version its main branch opens, as well as
+  0.6.4.
+- The development requirements name `phil/bench`, which runs the benchmarks.
+
+### Fixed
+
+- An import a subscriber of `BookmarkAdded` stops no longer loses the note and the list of the bookmark it stopped at:
+  the import run again left it without them, as already kept. See [Bookmark files](doc/bookmark-files.md#importing).
+
 ## 0.2.1-alpha - 2026-12-22
 
 ### Security

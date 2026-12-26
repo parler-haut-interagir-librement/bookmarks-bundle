@@ -33,6 +33,8 @@
     },
     "require-dev": {
         "doctrine/dbal": "^4.6",
+        "phil/bench": "^0.1@dev",
+        "phil/privacy-bundle": "^0.6.4@dev || ^0.7@dev",
         "phpunit/phpunit": "^13.4",
         "symfony/cache": "^8.2.2",
         "symfony/console": "^8.2",
@@ -41,9 +43,11 @@
         "twig/twig": "^3.32.1"
     },
     "conflict": {
+        "phil/privacy-bundle": "<0.6.4",
         "twig/twig": "<3.32.1"
     },
     "suggest": {
+        "phil/privacy-bundle": "For a member's bookmarks and lists in the export and the erasure of their data",
         "symfony/console": "Sends the reminders that are due with the command phil:bookmarks:remind.",
         "symfony/twig-bundle": "For the templates of the bookmarks, the shared lists, the import and the bookmark button"
     },
@@ -61,7 +65,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.2.x-dev"
+            "dev-main": "0.3.x-dev"
         }
     }
 }
