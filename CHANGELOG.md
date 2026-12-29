@@ -6,6 +6,33 @@ All notable changes to `phil/bookmarks-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.4.0-alpha - 2026-12-29
+
+**When upgrading**: on MySQL and MariaDB, run the migration that the next `doctrine:migrations:diff` writes, which
+brings the keys to `utf8mb4_bin` and keeps every row; it stops if two of them differ by final spaces only. See
+[Upgrading from 0.3](doc/installation.md#upgrading-from-03). On PostgreSQL, there is nothing to run.
+
+### Changed
+
+- `doctrine/dbal` moves from the development requirements to the requirements: the listener of the keys reads its
+  platforms. The ORM already installs it.
+
+### Fixed
+
+- The pages have no inline style any more, which a strict content security policy refused: their look comes from
+  `public/bookmarks.css`, which `assets:install` publishes.
+- The pages follow the dark theme of the reader, and a long address breaks instead of widening a page of 320 pixels.
+- A wide table scrolls in its own frame, which the keyboard reaches, instead of widening the page.
+
+### Security
+
+- On MySQL and MariaDB, `ann` no longer reads, changes, exports nor erases the bookmarks and the lists of `Ann`, and the
+  page `a` is no longer taken for the page `A`: these columns set no collation, so that they folded case and accents.
+  `BinaryKeysListener` gives them `utf8mb4_bin`.
+- What is of a member is never read nor removed under an identifier that differs by final spaces only, which
+  `utf8mb4_bin` ignores: keeping a page for the second of the two throws the `UniqueConstraintViolationException` of
+  Doctrine when the first keeps it.
+
 ## 0.3.0-alpha - 2026-12-26
 
 ### Added

@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=4d3bcdc47731c7402e46ce276c0ad9f26939fe8fb07055884dd2a2b9d967566e -->
+<!-- phil-dev source-sha256=58e70f59f12512460613c19a222a3080282a2c165826cccb33dcfe8403f0b69f -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,35 @@
 Tous les changements notables de `phil/bookmarks-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.0-alpha - 2026-12-29
+
+**À la mise à niveau** : sur MySQL et MariaDB, exécutez la migration que le prochain `doctrine:migrations:diff` écrit,
+qui amène les clés à `utf8mb4_bin` et garde chaque ligne ; elle s'arrête si deux d'entre elles ne diffèrent que par des
+espaces finales. Voir [Mise à niveau depuis 0.3](doc/fr/installation.md#mise-à-niveau-depuis-03). Sur PostgreSQL, il n'y
+a rien à exécuter.
+
+### Modifié
+
+- `doctrine/dbal` passe des dépendances de développement aux dépendances : l'écouteur des clés lit ses plateformes.
+  L'ORM l'installe déjà.
+
+### Corrigé
+
+- Les pages n'ont plus de style écrit dans leur code, qu'une politique de sécurité du contenu stricte refusait : leur
+  apparence vient de `public/bookmarks.css`, que `assets:install` publie.
+- Les pages suivent le thème sombre de la personne, et une longue adresse se coupe au lieu d'élargir une page de 320
+  pixels.
+- Un tableau large défile dans son propre cadre, que le clavier atteint, au lieu d'élargir la page.
+
+### Sécurité
+
+- Sur MySQL et MariaDB, `ann` ne lit, ne change, n'exporte ni n'efface plus les signets et les listes d'`Ann`, et la
+  page `a` ne passe plus pour la page `A` : ces colonnes ne fixaient aucune collation, si bien qu'elles ignoraient la
+  casse et les accents. `BinaryKeysListener` leur donne `utf8mb4_bin`.
+- Ce qui est à un membre n'est jamais lu ni enlevé sous un identifiant qui ne diffère que par des espaces finales, que
+  `utf8mb4_bin` ignore : garder une page pour le second des deux lève la `UniqueConstraintViolationException` de
+  Doctrine quand le premier la garde.
 
 ## 0.3.0-alpha - 2026-12-26
 
